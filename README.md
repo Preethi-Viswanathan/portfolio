@@ -18,8 +18,9 @@ Hosted on **Netlify**, built from `main` on every push (`netlify.toml` holds the
 build command, publish directory and cache headers). `dist/` is gitignored —
 Netlify builds it, the repo carries source only.
 
-Primary domain is **www.preethicv.com**; the apex redirects to it, which matches
-the `canonical`, OpenGraph and sitemap URLs in `index.html` and `public/`.
+Primary domain is the apex, **preethicv.com**; `www` redirects to it. The
+`canonical`, OpenGraph, schema.org and sitemap URLs in `index.html` and
+`public/` all use the bare domain — keep all five in sync if it ever changes.
 
 ## Structure
 - `src/data/profile.ts` — all career content (single source of truth)

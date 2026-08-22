@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.preethicv.com/sitemap.xml
+Sitemap: https://preethicv.com/sitemap.xml
