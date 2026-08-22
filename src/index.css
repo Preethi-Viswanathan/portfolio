@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────── Design tokens ───────────────
+   Values are RGB triplets so Tailwind can apply opacity modifiers.
+
+   TWO complete identities live here:
+     :root  — "Soft Blue Engineering" (light, preserved from the previous system)
+     .dark  — "Neon Engineering"      (deep navy + neon pink + violet)
+
+   Components only ever reference the semantic token, never a hex, and never a
+   `dark:` variant for a palette colour. */
+
+:root {
+  /* Surfaces */
+  --c-canvas: 238 244 251;    /* #EEF4FB */
+  --c-surface: 248 251 255;   /* #F8FBFF */
+  --c-raised: 255 255 255;    /* #FFFFFF */
+  --c-card: 255 255 255;      /* #FFFFFF */
+
+  /* Type */
+  --c-ink: 23 43 77;          /* #172B4D — headings */
+  --c-muted: 82 98 122;       /* #52627A — body */
+  --c-faint: 122 138 163;     /* #7A8AA3 — tertiary */
+  --c-tech: 29 78 216;        /* #1D4ED8 — mono technical labels */
+
+  /* Borders */
+  --c-line: 213 226 242;      /* #D5E2F2 */
+  --c-line-soft: 201 219 245; /* #C9DBF5 */
+  --c-line-violet: 214 214 245;
+
+  /* Primary accent */
+  --c-accent: 37 99 235;         /* #2563EB */
+  --c-accent-hot: 29 78 216;     /* #1D4ED8 */
+  --c-accent-soft: 232 241 255;  /* #E8F1FF */
+  --c-accent-edge: 201 219 245;  /* #C9DBF5 */
+  --c-accent-fill: 37 99 235;    /* filled CTA background */
+  --c-accent-fill-hot: 29 78 216;
+  --c-on-accent: 255 255 255;    /* text on a filled accent */
+
+  /* Secondary accent */
+  --c-violet: 99 102 241;        /* #6366F1 */
+  --c-violet-bright: 129 140 248;
+
+  --c-shadow: 23 43 77;
+  --c-glow: 37 99 235;
+
+  --wash-top: #f3f8fe;
+  --wash-bottom: #eef4fb;
+  color-scheme: light;
+}
+
+/* Neon Engineering — deep navy, neon pink, violet. The default experience. */
+.dark {
+  /* Surfaces */
+  --c-canvas: 5 7 17;         /* #050711 */
+  --c-surface: 10 13 25;      /* #0A0D19 */
+  --c-raised: 15 19 34;       /* #0F1322 */
+  --c-card: 18 23 42;         /* #12172A */
+
+  /* Type */
+  --c-ink: 245 247 255;       /* #F5F7FF */
+  --c-muted: 168 176 194;     /* #A8B0C2 */
+  --c-faint: 112 121 143;     /* #70798F */
+  --c-tech: 255 123 197;      /* #FF7BC5 */
+
+  /* Borders */
+  --c-line: 38 43 64;         /* #262B40 */
+  --c-line-soft: 84 35 68;    /* #542344 */
+  --c-line-violet: 81 53 122; /* #51357A */
+
+  /* Primary accent — neon pink */
+  --c-accent: 255 63 164;        /* #FF3FA4 */
+  --c-accent-hot: 255 92 184;    /* #FF5CB8 */
+  --c-accent-soft: 36 17 40;     /* pink-tinted surface tint */
+  --c-accent-edge: 107 44 86;    /* #6B2C56 */
+  /* Filled CTAs run a touch deeper than the neon so white type clears AA.
+     The pink glow around them is what reads as neon, not the fill itself. */
+  --c-accent-fill: 217 20 127;   /* #D9147F */
+  --c-accent-fill-hot: 240 42 149;
+  --c-on-accent: 255 255 255;
+
+  /* Secondary accent — violet */
+  --c-violet: 155 92 255;         /* #9B5CFF */
+  --c-violet-bright: 184 108 255; /* #B86CFF */
+
+  --c-shadow: 0 0 0;
+  --c-glow: 255 63 164;
+
+  --wash-top: #080a16;
+  --wash-bottom: #050711;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-canvas font-body text-muted;
+    background-image: linear-gradient(180deg, var(--wash-top) 0%, var(--wash-bottom) 45%);
+    background-attachment: fixed;
+    /* Theme change fades once, at the root — children inherit. */
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  ::selection {
+    background: rgb(var(--c-accent) / 0.26);
+    color: rgb(var(--c-ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-wrap px-6 md:px-8;
+  }
+
+  /* Standard content card */
+  .card {
+    @apply rounded-card border border-line bg-card shadow-card;
+  }
+
+  /* Elevated container — the experience overview panel */
+  .panel {
+    @apply rounded-panel border border-line bg-raised/70 shadow-card;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11.5px] uppercase tracking-[0.16em];
+  }
+
+  /* ── Title treatments ──────────────────────────────────────────────
+     Two tiers of one visual language: an accent-tinted plate behind the
+     type with a hairline accent edge. Both are built from `--c-accent`
+     and `--c-violet` at low alpha, so they re-tint with the theme —
+     neon pink in dark, royal blue in light — with no `dark:` variant.
+
+     Tier 1 `.title-plate` — the four section headings (h2). Carries the
+     glow and the type shadow; this is the strongest mark on the page
+     after the hero name.
+     Tier 2 `.title-chip`  — sub-headings (company names, "Let's
+     connect"). Same language, no glow, plus a leading accent rule so it
+     reads as subordinate rather than as a second section heading.
+
+     Do not add a third tier, and do not put a plate on card titles: the
+     work cards already carry an accent icon tile, and stacking both
+     turns the accent into a background. */
+  .title-plate {
+    @apply relative inline-flex items-center rounded-lg border border-accent-edge px-3.5 py-1.5;
+    background-image: linear-gradient(
+      100deg,
+      rgb(var(--c-accent) / 0.18) 0%,
+      rgb(var(--c-violet) / 0.13) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(var(--c-accent) / 0.12),
+      0 8px 26px -16px rgb(var(--c-glow) / 0.9);
+    text-shadow: 0 0 18px rgb(var(--c-accent) / 0.35);
+  }
+
+  .title-chip {
+    @apply relative inline-flex items-center gap-2.5 rounded-md border border-line-soft px-2.5 py-1;
+    background-image: linear-gradient(
+      100deg,
+      rgb(var(--c-accent) / 0.11) 0%,
+      rgb(var(--c-violet) / 0.07) 100%
+    );
+  }
+  .title-chip::before {
+    content: "";
+    @apply block h-[1.05em] w-[3px] shrink-0 rounded-full;
+    background-image: linear-gradient(180deg, rgb(var(--c-accent)), rgb(var(--c-violet)));
+    box-shadow: 0 0 10px rgb(var(--c-glow) / 0.5);
+  }
+
+  /* Primary keyword — a technical label, not a badge */
+  .key-pill {
+    @apply inline-flex items-center gap-2 rounded-lg border border-line bg-raised/60 px-3.5 py-2
+           text-[13px] font-medium text-ink transition-all duration-200;
+  }
+  .key-pill:hover {
+    border-color: rgb(var(--c-accent-edge));
+    color: rgb(var(--c-accent));
+    box-shadow: 0 0 0 1px rgb(var(--c-accent) / 0.12), 0 6px 20px -12px rgb(var(--c-glow) / 0.6);
+  }
+
+  /* Supporting technology reference */
+  .tag {
+    @apply rounded border border-line bg-surface px-2.5 py-1 font-mono text-[12px] text-muted;
+  }
+
+  /* The name's second half — pink → violet */
+  .grad-name {
+    background-image: linear-gradient(
+      100deg,
+      rgb(var(--c-accent)) 0%,
+      rgb(var(--c-violet-bright)) 55%,
+      rgb(var(--c-violet)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Horizontal scroller for the mobile career strip */
+  .rail {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-line)) transparent;
+  }
+  .rail::-webkit-scrollbar {
+    height: 4px;
+  }
+  .rail::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-line));
+    border-radius: 99px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  /* Movement removed; colour and border feedback retained. */
+  .card:hover,
+  .key-pill:hover,
+  a:hover,
+  button:hover,
+  figure > div:hover {
+    transform: none !important;
+  }
+}

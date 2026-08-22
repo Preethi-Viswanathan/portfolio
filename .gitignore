@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output — Netlify builds this itself, it must not be committed
+dist/
+dist-ssr/
+
+# Local env
+.env
+.env.*
+!.env.example
+
+# Host CLI state
+.netlify/
+.vercel/
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.sw?
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ── Working brief — deliberately NOT published ──────────────────────────
+# CLAUDE.md documents how the 2017–22 period is framed, plus private notes
+# about the résumé PDF and the GitHub profile. This repo is public and one
+# click from the site's GitHub link, so the brief stays local.
+# If the repo is ever made private, this line can be removed.
+CLAUDE.md
